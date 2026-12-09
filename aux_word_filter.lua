@@ -1,4 +1,4 @@
--- Word Filnter 独立脚本 (缓存版本)
+-- Word Filter 独立脚本 (缓存版本)
 --灵感来自Moran Project: https://github.com/rimeinn/rime-moran/blob/main/lua/moran_express_translator.lua
 -- 支持词辅助功能，将符合条件的候选项缓存，在辅助码输入时注入
 -- 格式：两字词 "nǐ;fr hǎo;nz"，三字词 "nǐ;rx hǎo;nz ya;ky"
@@ -24,7 +24,7 @@
 local word_filter = {}
 
 function word_filter.init(env)
-   env.enable_word_filter = env.engine.schema.config:get_bool("word_filter/enable_word_filter") or true
+   env.enable_word_filter = env.engine.schema.config:get_bool("word_filter/enable_word_filter") ~= false
    env.word_filter_match_indicator = env.engine.schema.config:get_string("word_filter/word_filter_match_indicator")
    env.word_cache = {}
 end
